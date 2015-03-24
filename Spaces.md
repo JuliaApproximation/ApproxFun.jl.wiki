@@ -55,7 +55,7 @@ returns a `FunctionSpace` that has a banded conversion operator to both `a` and 
 
 `Conversion(a::FunctionSpace,b::FunctionSpace)`
 
-while represent a conversion operator provided that `conversion_type` returns either `a` or `b`.  `addentries!` and `bandinds` must be overriden for this to function properly, see [Operators].  Otherwise, it will attempt to construct it via `Conversion(a,canonicalspace(a))*Conversion(canonicalspace(a),b)`
+while represent a conversion operator provided that `conversion_type` returns either `a` or `b`.  `addentries!` and `bandinds` must be overriden for this to function properly, see [[Operators|Operators]].  Otherwise, it will attempt to construct it via `Conversion(a,canonicalspace(a))*Conversion(canonicalspace(a),b)`
 
 
 
