@@ -2,7 +2,7 @@
 The following commands must be overriden to provide features.
 
 
-# Canonical space
+# Conversion of coefficients
 
 
 `coefficients(cfs::Vector,fromspace::FunctionSpace,tospace::FunctionSpace)`
