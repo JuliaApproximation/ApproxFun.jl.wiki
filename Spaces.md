@@ -4,9 +4,16 @@ The following commands must be overriden to provide features.
 
 # Canonical space
 
+
+`coefficients(cfs::Vector,fromspace::FunctionSpace,tospace::FunctionSpace)`
+
+converts coefficients in `fromspace` to coefficients in `tospace`.  If not overriden, defaults to using `Conversion` operators (see below).
+
 `canonicalspace(space::FunctionSpace)`
 
-returns a space that is used as a default to implement missing functionality, e.g., evaluation.  Implement a Conversion operator or override `coefficients` to support this
+returns a space that is used as a default to implement missing functionality, e.g., evaluation.  Implement a Conversion operator or override `coefficients` to support this.
+
+
 
 # Construction
 
@@ -14,33 +21,31 @@ returns a space that is used as a default to implement missing functionality, e.
 
 Return a grid.  Defaults to `points(domain(space),n)`
 
-transform(space::FunctionSpace,values::Vector)
+`transform(space::FunctionSpace,values::Vector)`
 
-Transform values on the grid to coefficients. Defaults to 
+Transform values on the grid to coefficients. Defaults to `coefficients(transform(canonicalspace(space),values),canonicalspace(space),space)`
 
-`transform(
 
-# Plotting
+`itransform(space::FunctionSpace,coefficients::Vector)`
 
-itransform(space::FunctionSpace,coefficients::Vector)
+Transform coefficients back to values.  Defaults to using `canonicalspace` as in `transform`
 
-Transform coefficients back to values.  Should satisfy that
-
-    transform(space,itransform(space,vals))==vals
-
-# Evaluation:
+# Evaluation
 
 evaluate(::FunctionSpace,coefficients::Vector,x::Number)
 
-Evaluates the expansion at a point x.  There are no requirements for the default behaviour of x not in the domain.  For example, Chebyshev will give the analytic continuation while Piecewise will return Nothing.
+Evaluates the expansion at a point x.  There are no requirements for the default behaviour of x not in the domain.  For example, Chebyshev will give the analytic continuation while Piecewise will return Nothing.  Defaults to converting to `canonicalspace` and evaluating.
 
 
 # Conversion
 
-spacescompatible
-canonicalspace 
-Base.ones
-spaceconversion
+`spacescompatible`
+
+Specifies equality of spaces while supporting `AnyDomain`
+
+`Base.ones`
+
+Return the `Fun` that represents the function one
 
 
 
