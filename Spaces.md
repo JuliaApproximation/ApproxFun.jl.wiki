@@ -4,17 +4,15 @@ The following commands must be overriden to provide features.
 
 # Canonical space
 
-canonicalspace(space::FunctionSpace)
+`canonicalspace(space::FunctionSpace)`
 
 returns a space that is used as a default to implement missing functionality, e.g., evaluation.  Implement a Conversion operator or override `coefficients` to support this
 
 # Construction
 
-points(space::FunctionSpace,n::Integer)
+`points(space::FunctionSpace,n::Integer)`
 
-Return a grid.  Defaults to 
-
-`points(domain(space),n)`
+Return a grid.  Defaults to `points(domain(space),n)`
 
 transform(space::FunctionSpace,values::Vector)
 
