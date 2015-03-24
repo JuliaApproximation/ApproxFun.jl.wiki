@@ -64,5 +64,5 @@ while represent a conversion operator provided that `conversion_type` returns ei
 
 `integrate`
 
-Override to support indefinite integration, and automatically sum
+Override to support indefinite integration, and automatically sum.  Defaults to applying `Integral` operator.
 
