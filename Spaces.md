@@ -37,7 +37,7 @@ evaluate(::FunctionSpace,coefficients::Vector,x::Number)
 Evaluates the expansion at a point x.  There are no requirements for the default behaviour of x not in the domain.  For example, Chebyshev will give the analytic continuation while Piecewise will return Nothing.  Defaults to converting to `canonicalspace` and evaluating.
 
 
-# Conversion
+# Helper routines
 
 `spacescompatible`
 
@@ -47,18 +47,22 @@ Specifies equality of spaces while supporting `AnyDomain`
 
 Return the `Fun` that represents the function one
 
+# Conversion operator
+
+`conversion_type(a::FunctionSpace,b::FunctionSpace)`
+
+returns a `FunctionSpace` that has a banded conversion operator to both `a` and `b`.  Override `conversion_rule` when adding new `Conversion` operators.
+
+`Conversion(a::FunctionSpace,b::FunctionSpace)`
+
+while represent a conversion operator provided that `conversion_type` returns either `a` or `b`.  `addentries!` and `bandinds` must be overriden for this to function properly, see [:Operators].  Otherwise, it will attempt to construct it via `Conversion(a,canonicalspace(a))*Conversion(canonicalspace(a),b)`
+
+
 
 
 # Calculus
 
-integrate
+`integrate`
 
+Override to support indefinite integration, and automatically sum
 
-
-
-The following commands are standard but optional overrides
-
-
-domain
-
-    The default is to assume the space has .domain
