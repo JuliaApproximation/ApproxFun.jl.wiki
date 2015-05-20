@@ -11,8 +11,11 @@ immutable MyBandedOperator{T} <: BandedOperator{T}
 end
 ```
 
+Override routines to work with built-in functionality like `*` and `\`.
+
 ```julia
-domainspace(op::MyBandedOperator)/rangespace(op::MyBandedOperator)
+domainspace(op::MyBandedOperator)
+rangespace(op::MyBandedOperator)
 ```
 
 Override to return the domain and range space of the operator:  The operator acts on coefficients in the domain space and returns coefficients in the range space.
