@@ -5,9 +5,11 @@
 
 Add new BandedOperators 
 
-julia```immutable MyBandedOperator{T} <: BandedOperator{T}
+```julia
+immutable MyBandedOperator{T} <: BandedOperator{T}
 ...
-end```
+end
+```
 
 `domainspace(op::MyBandedOperator)/rangespace(op::MyBandedOperator)`
 
