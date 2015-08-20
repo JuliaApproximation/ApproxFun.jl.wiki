@@ -50,4 +50,19 @@ Calculus operators `Derivative{S}` and `Integral{S}` are built-in concrete types
 
 # Wrappers
 
-`Derivative`, `Integral`, `Multiplication` and `Conversion` also have wrapper variants `DerivativeWrapper`, `IntegralWrapper`, `MultiplicationWrapper` and `ConversionWrapper` that allows for another operator to masquerade as a another operator.  
+`Derivative`, `Integral`, `Multiplication` and `Conversion` also have wrapper variants `DerivativeWrapper`, `IntegralWrapper`, `MultiplicationWrapper` and `ConversionWrapper` that allows for another operator to masquerade as a another operator.
+
+
+# Space promotion
+
+```julia
+promotedomainspace(S::MyBandedOperator,domainspace::FunctionSpace)
+promoterangespace(S::MyBandedOperator,rangespace::FunctionSpace)
+``` 
+can be overridden to change the domain/range space of the specified operator.  This allows lazily choosing the spaces by inferring them from other operators/the right-hand side.  
+
+
+```julia
+choosedomainspace(S::MyBandedOperator,rangespace::FunctionSpace)
+``` 
+can be overridden to decide which domainspace should be chosen so that `MyBandedOperator` has the specified `rangespace`
