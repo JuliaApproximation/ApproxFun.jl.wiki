@@ -2,7 +2,7 @@
 The following commands must be overriden to provide features.
 
 
-# Conversion of coefficients
+## Conversion of coefficients
 
 
 `coefficients(cfs::Vector,fromspace::FunctionSpace,tospace::FunctionSpace)`
@@ -15,7 +15,7 @@ returns a space that is used as a default to implement missing functionality, e.
 
 
 
-# Construction
+## Construction
 
 `points(space::FunctionSpace,n::Integer)`
 
@@ -30,14 +30,14 @@ Transform values on the grid to coefficients. Defaults to `coefficients(transfor
 
 Transform coefficients back to values.  Defaults to using `canonicalspace` as in `transform`
 
-# Evaluation
+## Evaluation
 
-evaluate(::FunctionSpace,coefficients::Vector,x::Number)
+`evaluate(::FunctionSpace,coefficients::Vector,x::Number)`
 
 Evaluates the expansion at a point x.  There are no requirements for the default behaviour of x not in the domain.  For example, Chebyshev will give the analytic continuation while Piecewise will return Nothing.  Defaults to converting to `canonicalspace` and evaluating.
 
 
-# Helper routines
+## Helper routines
 
 `spacescompatible`
 
@@ -47,7 +47,7 @@ Specifies equality of spaces while supporting `AnyDomain`
 
 Return the `Fun` that represents the function one
 
-# Conversion operator
+## Conversion operator
 
 `conversion_type(a::FunctionSpace,b::FunctionSpace)`
 
@@ -57,12 +57,4 @@ returns a `FunctionSpace` that has a banded conversion operator to both `a` and 
 
 while represent a conversion operator provided that `conversion_type` returns either `a` or `b`.  `addentries!` and `bandinds` must be overriden for this to function properly, see [[Operators|Operators]].  Otherwise, it will attempt to construct it via `Conversion(a,canonicalspace(a))*Conversion(canonicalspace(a),b)`
 
-
-
-
-# Calculus
-
-`integrate`
-
-Override to support indefinite integration, and automatically sum.  Defaults to applying `Integral` operator.
 
