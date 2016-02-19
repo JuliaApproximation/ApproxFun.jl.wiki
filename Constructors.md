@@ -13,7 +13,7 @@ Normally, you give it a function f and a domain d, and construct the Chebyshev i
 
 However, in cases where the function to be interpolated is extremely expensive, and possibly even is evaluated by an external program, it is convenient to be able to decide on the desired Chebyshev order in advance, evaluate the function at those points "manually", and then construct the Chebyshev interpolant. However, this procedure isn't documented in the ApproxFun manual. In this notebook, we show how to do that for the example f(x) = exp(2x) on the domain [0,1].
 
-# Manually constructing the Chebyshev interpolant
+### Manually constructing the Chebyshev interpolant
 
 ```julia
 using ApproxFun
@@ -64,7 +64,7 @@ fc = Fun(ApproxFun.transform(d, y), d)
 Fun([3.441523869125335,3.0725234451419356,0.7380008479667985,0.12052005327473987,0.01488052831835938,0.0014758267278678237,0.00012226103967574454,8.694251606738979e-6,5.415128415009462e-7,2.993315462163082e-8],Chebyshev(【0.0,1.0】))
 ```
 
-# Using the Chebyshev interpolant
+### Using the Chebyshev interpolant
 
 We can evaluate the interpolation at a point x ∈ d just by calling fc(x). Since we only used 10 points, it is not accurate to machine precision, but it is still pretty accurate:
 
