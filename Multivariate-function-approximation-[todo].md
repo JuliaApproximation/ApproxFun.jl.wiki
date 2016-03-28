@@ -20,7 +20,12 @@ TensorSpace(Fourier(),Chebyshev())
 ```
 This represents functions on `[-π,π) x [-1,1]`, using the Fourier basis for the first argument and Chebyshev basis for the second argument, that is, `φ_k(x)T_j(y)` and `φ_k(x)T_j(y)`, where 
 ```julia
-φ_0(x),φ_1(x),φ_2(x),φ_3(x),…=1,sin x, cos x, sin 2x, cos 2x, …
+φ_0(x)=1,
+φ_1(x)=sin x,
+φ_2(x)= cos x,
+φ_3(x)= sin 2x,
+φ_4(x)= cos 2x
+…
 ```
 By Choosing `(k,j)` appropriately, we obtain a single basis:
 ```julia
