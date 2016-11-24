@@ -1,1 +1,0 @@
-Right now PDEs are solved using generalized Schur decomposition or kron [Townsend & Olver 2015].
